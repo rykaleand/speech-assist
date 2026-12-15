@@ -1,14 +1,14 @@
-﻿id,audio,text,split,verified,session_id,notes,original_filename,sha256
-001,audio/001.m4a,"Алл, иди ко мне поспи",unassigned,false,,Алл - это обращение к Алле,"Алл, иди ко мне поспи (пояснение_ Алл - это обращение к Алле).m4a",7079f8b6b009ed4620eb80657bc997a023b853e47b7369113964fba5add22c70
-002,audio/002.m4a,Вчера? В школу ходил,unassigned,false,,,Вчера_ В школу ходил.m4a,d7ce240a1b2452d950008bf1892ebfe1e16d0487574f66ff088cff5d14dedcd1
-003,audio/003.m4a,Идём ко мне,unassigned,false,,,Идём ко мне.m4a,372d1ebd82df805ead24f6eac87dc10c39489bee0b7189ccf8e3ad7db98bc6c0
-004,audio/004.m4a,Ничего не понимаю,unassigned,false,,,Ничего не понимаю.m4a,17c282ecf6050b2ae714a4080fc0bf6080e5a9e2381c810a964e8d0f093c1c55
-005,audio/005.ogg,Отец - друг Коли,unassigned,false,,,Отец - друг Коли.ogg,3ec22623b45b7ac33a177270fffae486f4c1e90f2710b6ced7d1c2061f7b4ff9
-006,audio/006.m4a,Пожалуйста,unassigned,false,,,Пожалуйста.m4a,909fb5d6033921a53bed22fa0c0ad39d6866cc6b03bd29473a70208d2241acae
-007,audio/007.m4a,Руку почеши,unassigned,false,,,Руку почеши.m4a,70d2134506ffb00e6814f4a2a36936228b91a4b9a27081071ac33c8146ca7cfb
-008,audio/008.ogg,"Саш, ты когда приедешь",unassigned,false,,,"Саш, ты когда приедешь.ogg",41f52debdf151b8cf4ae7c3014deb24a2d2ffd7b54c658a831994a7ace640804
-009,audio/009.m4a,Сегодня суббота,unassigned,false,,,Сегодня суббота.m4a,868d9e02e5792adedc17fa25a4ca3e20152f3b16c9ef180abeb7703735013afd
-010,audio/010.m4a,Смотреть фильм,unassigned,false,,,Смотреть фильм.m4a,66660db3884f2adbb172a0acacae1d16d7467997f0b496c1e8f35ab06e809138
-011,audio/011.m4a,Суббота,unassigned,false,,,Суббота.m4a,ff3f0ecfd03bebe50baa11298a8d3c4f069bd244955ad335644b4d332841895e
-012,audio/012.m4a,Фильм,unassigned,false,,,Фильм.m4a,983e9221116672ed1c1c6f276c4a11529e7c64d1c0309ca3ac2a90ce33fbccb2
-013,audio/013.m4a,Яков,unassigned,false,,мультик карлик нос,Яков (пояснение_ мультик карлик нос).m4a,d3fae850dabf2f92390f167e661b4cf6c9eff3de260f22f18230ee52a5586562
+id,audio,text,split,verified,session_id,notes,original_filename,sha256
+001,audio/001.m4a,"Алл, иди ко мне поспи",unassigned,true,,Алл - это обращение к Алле,"Алл, иди ко мне поспи (пояснение_ Алл - это обращение к Алле).m4a",7079f8b6b009ed4620eb80657bc997a023b853e47b7369113964fba5add22c70
+002,audio/002.m4a,Вчера? В школу ходил,unassigned,true,,,Вчера_ В школу ходил.m4a,d7ce240a1b2452d950008bf1892ebfe1e16d0487574f66ff088cff5d14dedcd1
+003,audio/003.m4a,Идём ко мне,unassigned,true,,,Идём ко мне.m4a,372d1ebd82df805ead24f6eac87dc10c39489bee0b7189ccf8e3ad7db98bc6c0
+004,audio/004.m4a,Ничего не понимаю,unassigned,true,,,Ничего не понимаю.m4a,17c282ecf6050b2ae714a4080fc0bf6080e5a9e2381c810a964e8d0f093c1c55
+005,audio/005.ogg,Отец - друг Коли,unassigned,true,,,Отец - друг Коли.ogg,3ec22623b45b7ac33a177270fffae486f4c1e90f2710b6ced7d1c2061f7b4ff9
+006,audio/006.m4a,Пожалуйста,unassigned,true,,,Пожалуйста.m4a,909fb5d6033921a53bed22fa0c0ad39d6866cc6b03bd29473a70208d2241acae
+007,audio/007.m4a,Руку почеши,unassigned,true,,,Руку почеши.m4a,70d2134506ffb00e6814f4a2a36936228b91a4b9a27081071ac33c8146ca7cfb
+008,audio/008.ogg,"Саш, ты когда приедешь",unassigned,true,,,"Саш, ты когда приедешь.ogg",41f52debdf151b8cf4ae7c3014deb24a2d2ffd7b54c658a831994a7ace640804
+009,audio/009.m4a,Сегодня суббота,unassigned,true,,,Сегодня суббота.m4a,868d9e02e5792adedc17fa25a4ca3e20152f3b16c9ef180abeb7703735013afd
+010,audio/010.m4a,Смотреть фильм,unassigned,true,,,Смотреть фильм.m4a,66660db3884f2adbb172a0acacae1d16d7467997f0b496c1e8f35ab06e809138
+011,audio/011.m4a,Суббота,unassigned,true,,,Суббота.m4a,ff3f0ecfd03bebe50baa11298a8d3c4f069bd244955ad335644b4d332841895e
+012,audio/012.m4a,Фильм,unassigned,true,,,Фильм.m4a,983e9221116672ed1c1c6f276c4a11529e7c64d1c0309ca3ac2a90ce33fbccb2
+013,audio/013.m4a,Яков,unassigned,true,,мультик карлик нос,Яков (пояснение_ мультик карлик нос).m4a,d3fae850dabf2f92390f167e661b4cf6c9eff3de260f22f18230ee52a5586562

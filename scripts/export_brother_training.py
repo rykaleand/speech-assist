@@ -22,11 +22,11 @@ def main():
     audio_dir = DEST / "audio"
     audio_dir.mkdir(exist_ok=True)
     with (DEST / "split.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=("id", "split", "reference_draft", "verified"))
+        writer = csv.DictWriter(stream, fieldnames=("id", "split", "reference", "verified"))
         writer.writeheader()
         for row in samples:
             writer.writerow(dict(id=row["id"], split="test" if row["id"] in test_ids else "train",
-                                 reference_draft=row["text"], verified=row["verified"]))
+                                 reference=row["text"], verified=row["verified"]))
     for split in ("train", "test"):
         with (DEST / f"{split}.jsonl").open("w", encoding="utf-8", newline="\n") as stream:
             for row in samples:
@@ -41,7 +41,8 @@ def main():
                 stream.write(json.dumps({"audio": str(audio.resolve()),
                                          "text": "language Russian<asr_text>" + row["text"]},
                                         ensure_ascii=False) + "\n")
-    print(f"Train: 10, test: 3 ({', '.join(sorted(test_ids))}); references unverified")
+    verified = sum(row["verified"].lower() == "true" for row in samples)
+    print(f"Train: 10, test: 3 ({', '.join(sorted(test_ids))}); verified references: {verified}/13")
 
 
 if __name__ == "__main__":

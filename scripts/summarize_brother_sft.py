@@ -31,7 +31,7 @@ def main():
     if len(split) != 13 or len(test_ids) != 3 or sum(row["split"] == "train" for row in split.values()) != 10:
         raise ValueError("Expected a 10/3 split")
     DEST.mkdir(parents=True, exist_ok=True)
-    write(DEST / "split.csv", ("id", "split", "reference_draft", "verified"),
+    write(DEST / "split.csv", ("id", "split", "reference", "verified"),
           [split[key] for key in sorted(split)])
     summary = []
     for part in ("train", "test"):
@@ -43,14 +43,14 @@ def main():
         ref_words = base_edits = tuned_edits = 0
         for key in sorted(expected):
             left, right = base[key], tuned[key]
-            reference = split[key]["reference_draft"]
+            reference = split[key]["reference"]
             if left["reference"] != reference or right["reference"] != reference:
                 raise ValueError(f"Reference changed for {key}")
             count = len(words(reference))
             ref_words += count
             base_edits += round(float(left["wer"]) * count)
             tuned_edits += round(float(right["wer"]) * count)
-            paired.append(dict(id=key, reference_draft=reference,
+            paired.append(dict(id=key, reference=reference,
                                reference_verified=split[key]["verified"],
                                base_text=left["text"], tuned_text=right["text"],
                                base_wer=left["wer"], tuned_wer=right["wer"]))

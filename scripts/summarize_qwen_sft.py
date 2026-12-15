@@ -87,13 +87,20 @@ def main():
     brother_base, brother_tuned = read("base-brother.csv"), read("tuned-brother.csv")
     if set(brother_base) != set(brother_tuned):
         raise ValueError("Brother results must contain the same recordings")
+    with Path("data/training.csv").open(encoding="utf-8-sig", newline="") as stream:
+        brother_references = {row["id"]: row for row in csv.DictReader(stream)}
+    if set(brother_base) != set(brother_references):
+        raise ValueError("Brother references changed")
     brother = []
     for key in sorted(brother_base):
         left, right = brother_base[key], brother_tuned[key]
-        brother.append(dict(id=key, reference_draft=left["reference"],
-                            reference_verified=left["reference_verified"],
+        reference = brother_references[key]
+        if left["reference"] != reference["text"] or right["reference"] != reference["text"]:
+            raise ValueError(f"Brother reference changed for {key}")
+        brother.append(dict(id=key, reference=reference["text"],
+                            reference_verified=reference["verified"],
                             base_text=left["text"], tuned_text=right["text"],
-                            base_wer_draft=left["wer"], tuned_wer_draft=right["wer"]))
+                            base_wer=left["wer"], tuned_wer=right["wer"]))
     write(DEST / "brother-paired.csv", brother[0].keys(), brother)
     for row in summary:
         print(row)
