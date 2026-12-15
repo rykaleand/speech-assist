@@ -91,9 +91,9 @@ python -m unittest discover -s tests -v
 
 [Сравнение локальной Qwen до и после обучения на 240 записях TORGO](research/qwen-torgo-sft/README.md).
 
-[Отдельное пробное обучение Qwen только на голосовых брата](research/brother-sft/README.md).
+[Эксперимент 10/3: Qwen обучена на голосовых Егора и проверена на отложенных записях](research/brother-sft/README.md).
 
-[Протокол независимой проверки на новых голосовых Егора](research/brother-clean/PROTOCOL.md).
+[Подготовка будущей проверки отдельной модели, обученной на всех 13 записях](research/brother-clean/PROTOCOL.md).
 
 ## Документация API
 
