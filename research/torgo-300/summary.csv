@@ -1,0 +1,9 @@
+﻿group,provider,model,attempts,api_errors,paired_clips,speakers,reference_words,edits,wer,exact
+Dysarthria,openai,gpt-transcribe,30,0,30,4,223,91,0.408072,10
+Dysarthria,whisper,whisper-large-v3,30,0,30,4,223,114,0.511211,8
+Dysarthria,qwen,qwen3-asr-0.6b,30,0,30,4,223,109,0.488789,8
+Dysarthria,yandex,general,30,0,30,4,223,158,0.70852,5
+Control,openai,gpt-transcribe,30,0,30,3,226,1,0.004425,29
+Control,whisper,whisper-large-v3,30,0,30,3,226,5,0.022124,26
+Control,qwen,qwen3-asr-0.6b,30,0,30,3,226,9,0.039823,22
+Control,yandex,general,30,0,30,3,226,15,0.066372,22

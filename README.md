@@ -1,8 +1,8 @@
 # speech-assist
 
 Python-приложение для сравнения облачных систем распознавания русскоязычной речи:
-OpenAI, Whisper large-v3 (Cloud.ru), Qwen3-ASR-Flash и Yandex SpeechKit.
-Модели локально не запускаются. Первый этап — сравнение без контекста и дообучения.
+OpenAI, Whisper Large V3 и Qwen3-ASR 0.6B (оба через AI Tunnel) и Yandex SpeechKit.
+Основная команда сравнивает облачные API. Отдельный исследовательский эксперимент запускает и дообучает Qwen локально.
 
 ## Запуск
 
@@ -17,9 +17,10 @@ if (-not (Test-Path secrets.yaml)) { Copy-Item secrets.example.yaml secrets.yaml
 Заполните поля `api_key` в локальном `secrets.yaml`.
 Можно указать другой путь через `--secrets-file` перед командой. Приоритет настроек
 у переменных окружения, затем у YAML. Локальный `.env` используется как резервный источник.
-Для Qwen укажите `qwen.base_url` из своего кабинета / примера подключения:
-регион ключа и адрес сервера должны совпадать. Используется DashScope HTTP API,
-не OpenAI-совместимый адрес. Для Yandex нужен секрет API-ключа сервисного аккаунта
+Для Qwen и Whisper укажите общий ключ AI Tunnel в `qwen.api_key` или переменной `AITUNNEL_API_KEY`.
+При переходе со старого шаблона удалите `qwen.base_url` и `whisper.api_key`,
+а для моделей укажите `qwen3-asr-0.6b` и `whisper-large-v3` соответственно.
+Для Yandex нужен секрет API-ключа сервисного аккаунта
 с ролью `ai.speechkit-stt.user` и областью `yc.ai.speechkitStt.execute`.
 
 Проверить наличие ключей без сетевых обращений (валидность и баланс не проверяются):
@@ -35,7 +36,7 @@ python -m speech_assist check
 python -m speech_assist compare data/audio/001.m4a --providers openai
 ```
 
-Все четыре API — команда отправляет аудио провайдерам и расходует их квоты / баланс:
+По умолчанию сравниваются OpenAI, Whisper, Qwen и Yandex SpeechKit. Команда отправляет аудио провайдерам и расходует их квоты.
 
 ```powershell
 python -m speech_assist compare data/audio/001.m4a
@@ -75,8 +76,8 @@ Git включает набор записей из `data/`. Папка `results
 - Обращения последовательные, без повторных попыток, чтобы не повторять платные запросы.
 - Ошибка одного провайдера сохраняется и не мешает остальным. Код выхода: 0 — успех,
   1 — ошибка API, 2 — ошибка настройки / входных данных.
-- Проверка реальными API требует действующих ключей. Пока проверены только локальные
-  сценарии и обработка имитированных ответов; качество на реальных записях не измерено.
+- Проверка реальными API требует действующих ключей. Качество на TORGO измерено
+  отдельно; черновые эталоны записей брата ещё нуждаются в ручной проверке.
 
 ## Проверки
 
@@ -84,9 +85,15 @@ Git включает набор записей из `data/`. Папка `results
 python -m unittest discover -s tests -v
 ```
 
+## Эксперимент TORGO
+
+[Методика, таблица и графики сравнения четырёх моделей](research/torgo/README.md).
+
+[Сравнение локальной Qwen до и после обучения на 240 записях TORGO](research/qwen-torgo-sft/README.md).
+
 ## Документация API
 
 - [OpenAI](https://developers.openai.com/api/docs/guides/speech-to-text)
-- [Cloud.ru](https://cloud.ru/docs/foundation-models/ug/topics/guides__speech-to-text)
-- [Qwen](https://www.alibabacloud.com/help/en/model-studio/qwen-asr-api-reference)
+- [Cloud.ru](https://aitunnel.ru/models/whisper-large-v3)
+- [Qwen](https://aitunnel.ru/docs/speech-to-text)
 - [Yandex](https://aistudio.yandex.ru/ru/docs/speechkit/stt/api/request-api)

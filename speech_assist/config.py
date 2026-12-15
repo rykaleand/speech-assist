@@ -5,14 +5,14 @@ from pathlib import Path
 
 import yaml
 
-KEYS = {"openai": "OPENAI_API_KEY", "whisper": "CLOUDRU_API_KEY",
-        "qwen": "DASHSCOPE_API_KEY", "yandex": "YANDEX_API_KEY"}
+KEYS = {"openai": "OPENAI_API_KEY", "whisper": "AITUNNEL_API_KEY",
+        "qwen": "AITUNNEL_API_KEY", "yandex": "YANDEX_API_KEY"}
 
 
 YAML_FIELDS = {
     "openai": {"api_key": KEYS["openai"], "model": "OPENAI_MODEL"},
-    "whisper": {"api_key": KEYS["whisper"], "model": "CLOUDRU_MODEL"},
-    "qwen": {"api_key": KEYS["qwen"], "model": "QWEN_MODEL", "base_url": "QWEN_BASE_URL"},
+    "whisper": {"model": "WHISPER_MODEL"},
+    "qwen": {"api_key": KEYS["qwen"], "model": "QWEN_MODEL"},
     "speechkit": {"api_key": KEYS["yandex"]},
 }
 

@@ -59,7 +59,7 @@ class SpeechTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 wav_info(source)
 
-    @patch.dict(os.environ, {"OPENAI_API_KEY": "fake", "CLOUDRU_API_KEY": "fake", "DASHSCOPE_API_KEY": "fake", "YANDEX_API_KEY": "fake"}, clear=True)
+    @patch.dict(os.environ, {"OPENAI_API_KEY": "fake", "AITUNNEL_API_KEY": "fake", "YANDEX_API_KEY": "fake"}, clear=True)
     def test_provider_requests_and_responses(self):
         with tempfile.TemporaryDirectory() as directory:
             audio = Path(directory) / "private-name.wav"
@@ -68,14 +68,19 @@ class SpeechTests(unittest.TestCase):
                 self.assertEqual(build_recognizer("openai").recognize(audio, b"pcm").text, "привет")
                 self.assertIn(b'languages[]', request.call_args.args[2])
                 self.assertNotIn(b'private-name', request.call_args.args[2])
-            with patch("speech_assist.providers.post", return_value="привет"):
+            with patch("speech_assist.providers.post", return_value={"text": "привет"}) as request:
                 self.assertEqual(build_recognizer("whisper").recognize(audio, b"pcm").text, "привет")
-            qwen = {"output": {"choices": [{"message": {"content": [{"text": "привет"}]}}]}}
-            with patch("speech_assist.providers.post", return_value=qwen) as request:
+                url, key, body, _ = request.call_args.args
+                self.assertEqual(url, "https://api.aitunnel.ru/v1/audio/transcriptions")
+                self.assertEqual(key, os.environ["AITUNNEL_API_KEY"])
+                self.assertIn(b'name="model"\r\n\r\nwhisper-large-v3', body)
+            with patch("speech_assist.providers.post", return_value={"text": "привет"}) as request:
                 self.assertEqual(build_recognizer("qwen").recognize(audio, b"pcm").text, "привет")
-                payload = json.loads(request.call_args.args[2])
-                self.assertEqual(payload["parameters"]["asr_options"]["language"], "ru")
-                self.assertTrue(payload["input"]["messages"][0]["content"][0]["audio"].startswith("data:audio/wav;base64,"))
+                url, _, body, content_type = request.call_args.args
+                self.assertEqual(url, "https://api.aitunnel.ru/v1/audio/transcriptions")
+                self.assertIn(b'name="model"\r\n\r\nqwen3-asr-0.6b', body)
+                self.assertIn(b'name="language"\r\n\r\nru', body)
+                self.assertTrue(content_type.startswith("multipart/form-data;"))
             with patch("speech_assist.providers.post", return_value={"result": "привет"}) as request:
                 self.assertEqual(build_recognizer("yandex").recognize(audio, b"pcm").text, "привет")
                 self.assertEqual(request.call_args.args[2], b"pcm")

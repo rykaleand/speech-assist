@@ -15,14 +15,18 @@ from .providers import build_recognizer
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Compare four cloud ASR providers")
+    parser = argparse.ArgumentParser(description="Compare cloud ASR providers")
     parser.add_argument("--secrets-file", type=Path, help="Local YAML settings (default: secrets.yaml)")
     parser.add_argument("--env-file", type=Path, default=Path(".env"))
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="Check key presence locally, without API requests")
     compare = sub.add_parser("compare", help="Send one recording to selected paid APIs")
     compare.add_argument("audio", type=Path)
-    compare.add_argument("--providers", nargs="+", choices=list(KEYS), default=list(KEYS))
+    compare.add_argument(
+        "--providers", nargs="+", choices=list(KEYS),
+        default=list(KEYS),
+        help="Providers to compare (default: all)",
+    )
     compare.add_argument("--reference-file", type=Path, help="UTF-8 ground truth; never sent to APIs")
     compare.add_argument("--output", type=Path, default=Path("results"))
     args = parser.parse_args(argv)
@@ -34,7 +38,7 @@ def main(argv=None) -> int:
                 print(f"{name}: {'configured' if os.getenv(variable) else 'missing ' + variable}")
             return 0
         providers = list(dict.fromkeys(args.providers))
-        missing = [KEYS[p] for p in providers if not os.getenv(KEYS[p])]
+        missing = dict.fromkeys(KEYS[p] for p in providers if not os.getenv(KEYS[p]))
         if missing:
             raise ValueError("Missing keys: " + ", ".join(missing))
         reference = args.reference_file.read_text(encoding="utf-8-sig").strip() if args.reference_file else None

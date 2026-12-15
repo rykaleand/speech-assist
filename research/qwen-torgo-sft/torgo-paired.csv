@@ -1,0 +1,61 @@
+﻿id,group,reference,base_text,tuned_text,base_wer,tuned_wer
+F01-Session1-0014,Дизартрия,he slowly takes a short walk in the open air each day.,He slowly kicks a small dog in the open air again.,He slowly kicks a slight walk in the open air each day.,0.4166666666666667,0.16666666666666666
+F01-Session1-0020,Дизартрия,Usually minus several buttons.,You're only my silver buckles.,"Usually, minus several buckings.",1.5,0.25
+F01-Session1-0022,Дизартрия,You wished to know all about my grandfather.,I'm wishing all about my grandfather.,You wish to know all about my grandfather.,0.5,0.125
+F01-Session1-0032,Дизартрия,She had your dark suit in greasy wash water all year.,She had in love to in with him all the all year.,She had used the kitchen in greasy wash water all year.,0.6363636363636364,0.2727272727272727
+F01-Session1-0116,Дизартрия,Twice each day he plays skillfully and with zest upon our small organ.,Why can't he play skillfully and with less upon a small organ?,Why can't he get his place skillfully and with less upon a small organ?,0.46153846153846156,0.6153846153846154
+F03-Session3-0041,Дизартрия,Most young rise early every morning.,Most young reach early every morning.,Most young rise early every morning.,0.16666666666666666,0.0
+F03-Session3-0082,Дизартрия,Those musicians harmonize marvelously.,Those musicians harmonize marvellously.,Those musicians harmonize marvellously.,0.25,0.25
+F03-Session3-0099,Дизартрия,The hotel owner shrugged.,The hotel owner shrugged.,The hotel owner shrugged.,0.0,0.0
+F03-Session3-0107,Дизартрия,A good attitude is unbeatable.,A good attitude is unbeatable.,A good attitude is unbeatable.,0.0,0.0
+F03-Session3-0153,Дизартрия,He further proposed grants of an unspecified sum for experimental hospitals.,He further proposed grant of an unspecified sum for experimental hospitals.,He further proposed grants of an unspecified sum for experimental hospitals.,0.09090909090909091,0.0
+F03-Session3-0174,Дизартрия,You want him to do well.,You want him to do well.,You want him to do well.,0.0,0.0
+F03-Session3-0188,Дизартрия,He wrapped the package hastily.,He wrapped the package hastily.,He wrapped the package hastily.,0.0,0.0
+F03-Session3-0192,Дизартрия,"She wore warm, fleecy, woolen overalls.",Okay. She wore white flirty woolen overalls.,She wore wore fleecy woolen overalls.,0.5,0.16666666666666666
+F03-Session3-0199,Дизартрия,Help Greg to pick a peck of potatoes.,Help Greg to pick a pack of potatoes.,Help Greg to pick a pack of potatoes.,0.125,0.125
+F03-Session3-0209,Дизартрия,He further proposed grants of an unspecified sum for experimental hospitals.,He further proposed grants of an unspecified sum for experimental hospitals.,He further proposed grants of an unspecified sum for expansion of hospitals.,0.0,0.18181818181818182
+FC01-Session1-0054,Контроль,You wished to know all about my grandfather.,You wish to know all about my grandfather.,You wish to know all about my grandfather.,0.125,0.125
+FC01-Session1-0090,Контроль,Twice each day he plays skillfully and with zest upon our small organ.,"Twice each day, he plays skilfully and with zest upon our small organ.","Twice each day, he plays skilfully and with zest upon our small organ.",0.07692307692307693,0.07692307692307693
+FC01-Session1-0102,Контроль,She had your dark suit in greasy wash water all year.,She had your dark suit in greasy washwater all year.,She had your dark suit in greasy washwater all year.,0.18181818181818182,0.18181818181818182
+FC01-Session1-0113,Контроль,he slowly takes a short walk in the open air each day.,He slowly takes a short walk in the open air each day.,He slowly takes a short walk in the open air each day.,0.0,0.0
+FC01-Session1-0139,Контроль,Nothing is as offensive as innocence.,Nothing is as offensive as innocence.,Nothing is as offensive as innocence.,0.0,0.0
+FC01-Session1-0157,Контроль,I just try to do my best.,I just try to do my best.,I just try to do my best.,0.0,0.0
+FC02-Session3-0065,Контроль,He wrapped the package hastily.,He wrapped the package hastily.,He wrapped the package hastily.,0.0,0.0
+FC02-Session3-0088,Контроль,The dolphins swam around our boat.,The dolphin swam around our boat.,The dolphins swam around our boat.,0.16666666666666666,0.0
+FC02-Session3-0199,Контроль,A good attitude is unbeatable.,A good attitude is unbeatable.,A good attitude is unbeatable.,0.0,0.0
+FC02-Session3-0420,Контроль,Elderly people are often excluded.,Elderly people are often excluded.,Elderly people are often excluded.,0.0,0.0
+FC02-Session3-0560,Контроль,Range was a vital detail.,Ranged was a vital detail.,Range was a vital detail.,0.2,0.0
+FC02-Session3-0621,Контроль,The plot is laced with mysterious incidents.,The plot is laced with mysterious incidents.,The plot is laced with mysterious incidents.,0.0,0.0
+FC02-Session3-0628,Контроль,The prowler wore a ski mask for disguise.,The prowler wore ski mask for disguise.,The prowler wore ski mask for disguise.,0.125,0.125
+FC02-Session3-0855,Контроль,Young and old also got together.,Young and old also got together.,Young and old also got together.,0.0,0.0
+FC02-Session3-0884,Контроль,"They make gin saws and deal in parts, supplies and some used gin machinery.","They make gin saws and deal in parts, supplies, and some used gin machinery.","They make gin saws and deal in parts, supplies, and some used gin machinery.",0.0,0.0
+M01-Session1-0027,Дизартрия,I can read,I can read.,I can read.,0.0,0.0
+M01-Session1-0053,Дизартрия,You wished to know all about my grandfather.,You will know all about my grandfather.,You would do know how about my grandfather.,0.25,0.375
+M01-Session1-0058,Дизартрия,I can read,I can read.,I can read.,0.0,0.0
+M01-Session1-0072,Дизартрия,She had your dark suit in greasy wash water all year.,She had her dark hair in greasy white one. All year.,She had her dog in the increasingly wide-eyed hall.,0.36363636363636365,0.7272727272727273
+M01-Session1-0077,Дизартрия,he slowly takes a short walk in the open air each day.,I will pick a dog in the open air day.,He often baked a hard duck in the open air each day.,0.5,0.3333333333333333
+M01-Session1-0084,Дизартрия,Twice each day he plays skillfully and with zest upon our small organ.,"It died in the day, carefully we and we laid upon our small organ.","During the evening, he plays carefully with and with his abominable small organ.",0.6923076923076923,0.6153846153846154
+M02-Session1-0121,Дизартрия,You wished to know all about my grandfather.,You want to know how about my grandfather?,He wished to know how old my grandfather.,0.25,0.375
+M02-Session1-0126,Дизартрия,I just try to do my best.,I just try to do my best.,I just try to do my best.,0.0,0.0
+M02-Session1-0238,Дизартрия,The train approached the depot slowly.,The drain above the new bulb slowly.,The train approached the depot slowly.,0.6666666666666666,0.0
+M02-Session2-0078,Дизартрия,The humidity is overwhelming there.,Like we didn't do it all for fun. Yeah.,The emergency is overwhelming.,2.0,0.4
+M02-Session2-0117,Дизартрия,The dolphins swam around our boat.,Two dolphins swim around the boat.,Two dolphins swam around the boat.,0.5,0.3333333333333333
+M02-Session2-0139,Дизартрия,He wrapped the package hastily.,Who had the best package history?,He laughed at the fact that the package is full.,0.8,1.4
+M02-Session2-0163,Дизартрия,"She wore warm, fleecy, woolen overalls.",She was one placey woman of pearl.,"She wore a long, flouncy, voluminous overalls.",1.0,0.6666666666666666
+M02-Session2-0202,Дизартрия,He further proposed grants of an unspecified sum for experimental hospitals.,"He paid the poor grants, advanced by the poor experiment hospitals.",He feels the proposal lands upon specified times for a spearmen's hospitals.,0.8181818181818182,0.9090909090909091
+M02-Session2-0232,Дизартрия,A good attitude is unbeatable.,"Okay, the people. Okay, the people.",Hocus pocus is a good adjective to describe people.,1.2,1.4
+MC01-Session3-0049,Контроль,Elderly people are often excluded.,Olderly people are often excluded.,Olderly people are often excluded.,0.2,0.2
+MC01-Session3-0069,Контроль,Ambidextrous pickpockets accomplish more.,Ambidextrous pickpockets accomplish more.,Ambidextrous pickpockets accomplish more.,0.0,0.0
+MC01-Session3-0108,Контроль,Range was a vital detail.,Range was a vital detail.,Range was a vital detail.,0.0,0.0
+MC01-Session3-0148,Контроль,Now I'm living exactly as I choose.,Now I'm living exactly as I choose.,Now I'm living exactly as I choose.,0.0,0.0
+MC01-Session3-0152,Контроль,The prowler wore a ski mask for disguise.,The prowler wore a ski mask for disguise.,The prowler wore a ski mask for disguise.,0.0,0.0
+MC01-Session3-0163,Контроль,Have no fear if you come alone.,Have no fear if you come alone.,Have no fear if you come alone.,0.0,0.0
+MC01-Session3-0191,Контроль,The plot is laced with mysterious incidents.,The plot is laced with mysterious incidents.,The plot is laced with mysterious incidents.,0.0,0.0
+MC01-Session3-0228,Контроль,The family requests that flowers be omitted.,The family requests that flowers be omitted.,The family requests that flowers be omitted.,0.0,0.0
+MC01-Session3-0275,Контроль,The store serves meals every day.,The store serves meals every day.,The store serves meals every day.,0.0,0.0
+MC01-Session3-0280,Контроль,There is such a program.,There is such a program.,There is such a program.,0.0,0.0
+MC01-Session3-0308,Контроль,The new highway is straight and empty.,The new highway is straight and empty.,The new highway is straight and empty.,0.0,0.0
+MC01-Session3-0359,Контроль,Young and old also got together.,Young and old also got together.,Young and old also got together.,0.0,0.0
+MC01-Session3-0381,Контроль,"They make gin saws and deal in parts, supplies and some used gin machinery.","They make gin saws and deal in parts, supplies, and some use gin machinery.","They make gin saws and deal in parts, supplies, and some used gin machinery.",0.07142857142857142,0.0
+MC01-Session3-0403,Контроль,Hiring the wife for one's company may win her tax-aided retirement income.,Hiring the wife for one's company may win her tax-aided retirement income.,Hiring a wife for one's company may win her tax-aided retirement income.,0.0,0.07142857142857142
+MC01-Session3-0415,Контроль,So he hides the mayonnaise.,So he hides the manes.,So he hides the mayonnaise.,0.2,0.0
