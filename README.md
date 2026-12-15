@@ -93,6 +93,8 @@ python -m unittest discover -s tests -v
 
 [Отдельное пробное обучение Qwen только на голосовых брата](research/brother-sft/README.md).
 
+[Протокол независимой проверки на новых голосовых Егора](research/brother-clean/PROTOCOL.md).
+
 ## Документация API
 
 - [OpenAI](https://developers.openai.com/api/docs/guides/speech-to-text)
