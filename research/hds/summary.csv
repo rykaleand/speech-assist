@@ -1,0 +1,7 @@
+﻿group,model,clips,reference_words,word_edits,wer,reference_chars,char_edits,cer,exact
+dysarthria,base,400,1506,795,0.527888,8363,2237,0.267488,95
+dysarthria,tuned,400,1506,289,0.191899,8363,831,0.099366,265
+control,base,400,1506,105,0.069721,8363,130,0.015545,331
+control,tuned,400,1506,128,0.084993,8363,164,0.01961,321
+yegor,base,13,32,32,1.0,149,107,0.718121,0
+yegor,tuned,13,32,32,1.0,149,117,0.785235,0

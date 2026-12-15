@@ -1,4 +1,4 @@
-"""Evaluate a local Qwen3-ASR checkpoint on TORGO or the brother recordings.
+"""Evaluate a local Qwen3-ASR checkpoint on TORGO, HDS, or brother recordings.
 
 Each completed row is flushed immediately; rerun with the same output to resume.
 """
@@ -41,17 +41,34 @@ def samples_brother(path, prepared):
                        reference_verified=item["verified"])
 
 
+def samples_hds(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for item in csv.DictReader(stream):
+            if item["split"] == "test":
+                audio = path.parent / item["audio"]
+                yield dict(id=item["id"], audio=str(audio), reference=item["reference"],
+                           reference_verified="corpus_prompt")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
-    parser.add_argument("--dataset", choices=("torgo", "brother"), required=True)
+    parser.add_argument("--dataset", choices=("torgo", "brother", "hds"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--test-file", type=Path, default=Path("results/torgo-300/test.jsonl"))
     parser.add_argument("--brother-file", type=Path, default=Path("data/training.csv"))
+    parser.add_argument("--hds-file", type=Path, default=Path("results/hds/processed/manifest.csv"))
     parser.add_argument("--ids", nargs="+", help="Evaluate only these recording IDs")
+    parser.add_argument("--batch-size", type=int, default=1)
     args = parser.parse_args()
-    samples = list(samples_torgo(args.test_file) if args.dataset == "torgo"
-                   else samples_brother(args.brother_file, args.output.parent / "audio"))
+    if args.batch_size < 1:
+        parser.error("--batch-size must be positive")
+    if args.dataset == "torgo":
+        samples = list(samples_torgo(args.test_file))
+    elif args.dataset == "hds":
+        samples = list(samples_hds(args.hds_file))
+    else:
+        samples = list(samples_brother(args.brother_file, args.output.parent / "audio"))
     if args.ids:
         wanted = set(args.ids)
         samples = [sample for sample in samples if sample["id"] in wanted]
@@ -69,23 +86,42 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=FIELDS)
         if not completed and stream.tell() == 0:
             writer.writeheader()
-        for index, sample in enumerate(samples, 1):
-            if sample["id"] in completed:
-                continue
+        pending = [sample for sample in samples if sample["id"] not in completed]
+        for offset in range(0, len(pending), args.batch_size):
+            batch = pending[offset:offset + args.batch_size]
             start = time.monotonic()
             try:
-                result = model.transcribe(audio=sample["audio"],
-                                          language="English" if args.dataset == "torgo" else "Russian")
-                hypothesis = result[0].text
-                error = ""
+                result = model.transcribe(
+                    audio=[sample["audio"] for sample in batch] if len(batch) > 1 else batch[0]["audio"],
+                    language="English" if args.dataset == "torgo" else "Russian")
+                if len(result) != len(batch):
+                    raise ValueError("Wrong number of model outputs")
+                answers = [(item.text, "") for item in result]
             except Exception as exc:
-                hypothesis, error = "", f"{type(exc).__name__}: {exc}"
-            row = {**sample, "text": hypothesis,
-                   "wer": word_error_rate(sample["reference"], hypothesis) if not error else "",
-                   "seconds": round(time.monotonic() - start, 3), "error": error}
-            writer.writerow(row)
-            stream.flush()
-            print(f"{index}/{len(samples)} {sample['id']} WER={row['wer']} {error}", flush=True)
+                if len(batch) == 1:
+                    answers = [("", f"{type(exc).__name__}: {exc}")]
+                else:
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+                    answers = []
+                    print(f"Batch failed at {offset}; retrying individually: {type(exc).__name__}", flush=True)
+                    for sample in batch:
+                        try:
+                            answer = model.transcribe(
+                                audio=sample["audio"],
+                                language="English" if args.dataset == "torgo" else "Russian")
+                            answers.append((answer[0].text, ""))
+                        except Exception as retry_exc:
+                            answers.append(("", f"{type(retry_exc).__name__}: {retry_exc}"))
+            elapsed = (time.monotonic() - start) / len(batch)
+            for index, (sample, (hypothesis, error)) in enumerate(zip(batch, answers), offset + 1):
+                row = {**sample, "text": hypothesis,
+                       "wer": word_error_rate(sample["reference"], hypothesis) if not error else "",
+                       "seconds": round(elapsed, 3), "error": error}
+                writer.writerow(row)
+                stream.flush()
+                if index % 20 == 0 or index == len(pending) or error:
+                    print(f"{index}/{len(pending)} {sample['id']} WER={row['wer']} {error}", flush=True)
 
 
 if __name__ == "__main__":

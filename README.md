@@ -95,7 +95,9 @@ python -m unittest discover -s tests -v
 
 [Подготовка будущей проверки отдельной модели, обученной на всех 13 записях](research/brother-clean/PROTOCOL.md).
 
-[Сводка двух опытов и план проверки на русском корпусе HDS](research/next-experiment.md).
+[Сводка первых двух опытов и постановка проверки на русском корпусе HDS](research/next-experiment.md).
+
+[Русскоязычный HDS: адаптация Qwen и перенос на голосовые Егора](research/hds/README.md).
 
 ## Документация API
 
