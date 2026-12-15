@@ -95,6 +95,8 @@ python -m unittest discover -s tests -v
 
 [Подготовка будущей проверки отдельной модели, обученной на всех 13 записях](research/brother-clean/PROTOCOL.md).
 
+[Сводка двух опытов и план проверки на русском корпусе HDS](research/next-experiment.md).
+
 ## Документация API
 
 - [OpenAI](https://developers.openai.com/api/docs/guides/speech-to-text)
