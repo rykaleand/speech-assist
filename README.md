@@ -91,6 +91,8 @@ python -m unittest discover -s tests -v
 
 [Сравнение локальной Qwen до и после обучения на 240 записях TORGO](research/qwen-torgo-sft/README.md).
 
+[Отдельное пробное обучение Qwen только на голосовых брата](research/brother-sft/README.md).
+
 ## Документация API
 
 - [OpenAI](https://developers.openai.com/api/docs/guides/speech-to-text)

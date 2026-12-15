@@ -1,0 +1,4 @@
+﻿id,reference_draft,reference_verified,base_text,tuned_text,base_wer,tuned_wer
+001,"Алл, иди ко мне поспи",false,Где твой папи,Смотреть фильм о фильме,1.0,1.0
+002,Вчера? В школу ходил,false,Конечно.,Сегодня в школе,1.0,0.75
+011,Суббота,false,Сегодня,Суббота,1.0,0.0

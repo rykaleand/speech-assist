@@ -1,0 +1,14 @@
+﻿id,split,reference_draft,verified
+001,test,"Алл, иди ко мне поспи",false
+002,test,Вчера? В школу ходил,false
+003,train,Идём ко мне,false
+004,train,Ничего не понимаю,false
+005,train,Отец - друг Коли,false
+006,train,Пожалуйста,false
+007,train,Руку почеши,false
+008,train,"Саш, ты когда приедешь",false
+009,train,Сегодня суббота,false
+010,train,Смотреть фильм,false
+011,test,Суббота,false
+012,train,Фильм,false
+013,train,Яков,false

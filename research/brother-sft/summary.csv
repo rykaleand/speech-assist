@@ -1,0 +1,5 @@
+﻿split,model,clips,reference_words,edits,wer
+train,Исходная,10,22,22,1.0
+train,После обучения,10,22,0,0.0
+test,Исходная,3,10,10,1.0
+test,После обучения,3,10,8,0.8

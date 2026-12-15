@@ -29,8 +29,7 @@ def samples_torgo(path):
                        reference_verified="corpus_prompt")
 
 
-def samples_brother(path):
-    prepared = Path("results/qwen-torgo-sft/brother-audio")
+def samples_brother(path, prepared):
     prepared.mkdir(parents=True, exist_ok=True)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for item in csv.DictReader(stream):
@@ -49,9 +48,15 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--test-file", type=Path, default=Path("results/torgo-300/test.jsonl"))
     parser.add_argument("--brother-file", type=Path, default=Path("data/training.csv"))
+    parser.add_argument("--ids", nargs="+", help="Evaluate only these recording IDs")
     args = parser.parse_args()
     samples = list(samples_torgo(args.test_file) if args.dataset == "torgo"
-                   else samples_brother(args.brother_file))
+                   else samples_brother(args.brother_file, args.output.parent / "audio"))
+    if args.ids:
+        wanted = set(args.ids)
+        samples = [sample for sample in samples if sample["id"] in wanted]
+        if {sample["id"] for sample in samples} != wanted:
+            parser.error("Unknown recording ID in --ids")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     completed = set()
     if args.output.exists():
