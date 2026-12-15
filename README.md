@@ -93,8 +93,6 @@ python -m unittest discover -s tests -v
 
 [Эксперимент 10/3: Qwen обучена на голосовых Егора и проверена на отложенных записях](research/brother-sft/README.md).
 
-[Подготовка будущей проверки отдельной модели, обученной на всех 13 записях](research/brother-clean/PROTOCOL.md).
-
 [Сводка первых двух опытов и постановка проверки на русском корпусе HDS](research/next-experiment.md).
 
 [Русскоязычный HDS: адаптация Qwen и перенос на голосовые Егора](research/hds/README.md).
