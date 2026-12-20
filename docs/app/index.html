@@ -1,21 +1,63 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Речевой помощник</title>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Речевой помощник</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#172e2b;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:6vh auto;padding:20px}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.05em;margin:0 0 20px}h2{font-size:21px;margin:0 0 16px}section{background:white;border:1px solid #d5dad6;padding:clamp(16px,4vw,32px);border-radius:16px;margin-bottom:16px}button,.file{display:inline-block;background:#176553;color:white;border:0;border-radius:8px;padding:12px 18px;font:inherit;cursor:pointer;margin:4px 4px 4px 0}.file,#recognize{background:#e5efeb;color:#174e43}button:disabled{opacity:.5;cursor:default}audio,textarea,select{width:100%;margin:8px 0;font:inherit}textarea,select{border:1px solid #aebcb6;border-radius:8px;padding:12px}a{color:#176553}#status{min-height:1.5em}label{display:block}input[type=file]{max-width:100%}#edit[hidden]{display:none}
-#hintForm input{display:block;width:100%;font:inherit;padding:10px;border:1px solid #aebcb6;border-radius:8px;margin:4px 0 8px}</style><main><h1>Речевой помощник</h1><section><h2>Новая реплика</h2><button id="record">Записать с микрофона</button><label class="file">Загрузить аудио <input type="file" id="file" accept="audio/*"></label><p role="status" id="status">Можно записать или загрузить до двух минут речи.</p></section>
-<section id="edit" hidden><h2>Расшифровка</h2><audio id="player" controls></audio><button id="recognize">Распознать речь</button><p id="prediction"></p><label>Проверенная транскрипция<textarea rows="3" id="text"></textarea></label><button id="save">Сохранить для обучения</button>
-<h2 style="margin-top:24px">Подсказки звучания</h2>
-<ul id="hints"></ul><form id="hintForm">
-<label>Слово или фраза <input id="word" required maxlength="150" placeholder="машина"></label>
-<label>Как прозвучало <input id="heard" required maxlength="250" placeholder="аафына"></label>
-<button id="addHint">Сохранить подсказку</button></form></section>
-<section><h2>Мои записи</h2><select id="library" aria-label="Открыть запись"></select><a href="/api/training.jsonl" download>Скачать подтверждённые примеры для обучения</a></section></main>
-<script>
+:root{--ink:#172e2c;--accent:#086655;--line:#cbd9d1;--paper:#fbfaf6}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 'Segoe UI',sans-serif}
+header{background:#163e37;color:white}header>div,main{max-width:980px;margin:auto;padding:20px 28px}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:700;color:white;text-decoration:none}.brand span{color:#a5e2c5;margin-right:8px}
+nav{display:flex;gap:4px}nav a{color:#d5e6db;text-decoration:none;padding:7px 12px;border-radius:20px}nav a[aria-current=page]{background:#e5efdf;color:#163e37}
+main{padding-top:clamp(28px,6vh,64px)}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.05em;line-height:1.04;margin:0 0 24px}h2{font-size:21px;margin:0 0 12px}
+.capture{padding:clamp(30px,7vw,72px);text-align:center;background:#e3eee4;border:1px solid #c1d5c6;border-radius:24px}
+.capture p{color:#456659}.card{padding:24px;border:1px solid var(--line);background:white;border-radius:16px;margin:14px 0}
+button,.button{font:inherit;font-weight:600;background:var(--accent);border:0;color:white;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.55}.secondary{background:white;color:var(--accent);border:1px solid var(--line)}button:hover,.button:hover{filter:brightness(.93)}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+label{display:block}input,textarea{font:inherit;padding:10px;border:1px solid #aebeb5;border-radius:8px;width:100%;margin:5px 0 12px}audio{width:100%;margin:8px 0}a{color:var(--accent)}.entry{display:block;padding:14px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.entry:hover{text-decoration:underline}.entry small{color:#536e61;display:block}.back{display:inline-block;margin-bottom:18px}
+#status:empty{display:none}#status{background:#e7efeb;border-radius:10px;padding:10px 16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){header>div,main{padding:16px}nav a{padding:6px 9px}.fields{grid-template-columns:1fr}.capture{padding:30px 12px}}
+</style></head><body><header><div><a class="brand" href="#record"><span aria-hidden="true">◉</span>Речевой помощник</a><nav aria-label="Разделы"><a href="#record">Записать</a><a href="#library">Мои записи</a><a href="#dictionary">Словарь</a></nav></div></header>
+<main><p id="status" role="status"></p>
+<section id="capture"><h1>Новая запись</h1><div class="capture"><h2>Запишите одну реплику</h2><p>До двух минут речи. Затем можно проверить текст и отметить звучание слов.</p><div class="actions"><button id="record">Записать с микрофона</button><button id="choose" class="secondary">Загрузить аудио</button><input id="file" type="file" accept="audio/*" hidden></div></div></section>
+<section id="collection" hidden><h1>Мои записи</h1><div class="card" id="entries"></div><a id="export" href="/api/training.jsonl" download>Скачать подтверждённые примеры для обучения</a></section>
+<section id="dictionary" hidden><h1>Словарь звучаний</h1><div class="card" id="terms"></div></section>
+<section id="edit" hidden><a class="back" href="#library">← Мои записи</a><h1 id="title">Запись</h1>
+<div class="card"><h2>Аудио и текст</h2><audio id="player" controls></audio><button id="recognize" class="secondary">Распознать речь</button><p id="prediction"></p><label>Проверенная транскрипция<textarea rows="3" id="text"></textarea></label><button id="save">Сохранить для обучения</button></div>
+<div class="card"><h2>Подсказки звучания</h2><ul id="hints"></ul><form id="hintForm"><div class="fields"><label>Слово или фраза<input id="word" required maxlength="150" placeholder="машина"></label><label>Как прозвучало<input id="heard" required maxlength="250" placeholder="аафына"></label></div><button id="addHint" class="secondary">Сохранить подсказку</button></form></div></section></main><script>
 const el=id=>document.getElementById(id);let samples=[],key=null,rec=null,busy=false,timer;
 function status(s){el('status').textContent=s}
-function freeze(value){busy=value;for(const id of ['record','file','library','recognize','save','text','word','heard','addHint'])el(id).disabled=value}
+function freeze(value){busy=value;for(const id of ['record','file','choose','recognize','save','text','word','heard','addHint'])el(id).disabled=value}
 async function request(path,options){const r=await fetch(path,options);if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(typeof e.detail==='string'?e.detail:'Ошибка обработки записи')}return r.json()}
 async function task(fn){if(busy)return;freeze(true);try{await fn()}catch(e){status(e.message)}finally{freeze(false)}}
-async function refresh(){samples=await request('/api/samples');el('library').replaceChildren(new Option('Выберите запись',''),...samples.map((r,i)=>new Option((samples.length-i)+'. '+(r.transcript||r.prediction||'Без транскрипции'),r.id)));el('library').value=key||''}
+function entry(parent,title,detail,id){
+ const a=document.createElement('a'),caption=document.createElement('small');
+ a.className='entry';a.href='#clip/'+id;a.textContent=title;caption.textContent=detail;a.append(caption);parent.append(a);
+}
+async function refresh(){
+ samples=await request('/api/samples');
+ const entries=el('entries'),terms=el('terms');entries.replaceChildren();terms.replaceChildren();
+ const dictionary=[];
+ samples.forEach((r,i)=>{
+  const title='Запись '+(samples.length-i);
+  entry(entries,r.transcript||r.prediction||title,title+' · '+(r.transcript?'Добавлена для обучения':'Ожидает проверки'),r.id);
+  for(const h of r.hints)dictionary.push({h,title,id:r.id});
+ });
+ dictionary.sort((a,b)=>a.h.word.localeCompare(b.h.word,'ru'));
+ for(const {h,title,id} of dictionary)entry(terms,h.word+' → '+h.heard,title+' · Прослушать пример',id);
+ if(!samples.length)entries.textContent='Здесь появятся записи с микрофона и загруженные файлы.';
+ if(!dictionary.length)terms.textContent='Чтобы добавить слово, откройте запись и заполните «Подсказки звучания».';
+ el('export').hidden=!samples.some(r=>r.transcript);
+}
+function route(){
+ const path=location.hash.slice(1)||'record',id=path.startsWith('clip/')?path.slice(5):null;
+ if(id&&!samples.some(r=>r.id===id)){location.replace('#library');return}
+ const page=id?'edit':({record:'capture',library:'collection',dictionary:'dictionary'}[path]||'capture');
+ for(const name of ['edit','capture','collection','dictionary'])el(name).hidden=name!==page;
+ for(const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',a.hash===(id?'#library':'#'+path)?'page':'false');
+ el('player').pause();if(id){openSample(id);el('title').textContent='Запись '+(samples.length-samples.findIndex(r=>r.id===id))}
+ document.title=(el(page).querySelector('h1').textContent)+' | Речевой помощник';
+}
+window.addEventListener('hashchange',()=>{status('');route()});
+document.addEventListener('click',e=>{if(busy&&e.target.closest('a'))e.preventDefault()});
+el('choose').onclick=()=>el('file').click();
 function showHints(row){
  const list=el('hints');list.replaceChildren();
  for(const h of row.hints){const li=document.createElement('li');li.textContent=h.word+' → '+h.heard;list.append(li)}
@@ -27,10 +69,10 @@ el('hintForm').onsubmit=e=>{
  })
 };
 function openSample(id){key=id;el('edit').hidden=!id;if(!id)return;const r=samples.find(x=>x.id===id);showHints(r);el('hintForm').reset();el('player').src='/api/samples/'+id+'/audio';el('text').value=r.transcript??r.prediction??'';el('prediction').textContent=r.prediction===null?'':'Ответ модели: '+r.prediction}
-async function upload(blob){status('Сохраняем аудио…');key=(await request('/api/samples',{method:'POST',body:blob})).id;await refresh();openSample(key);status('Запись готова. Можно распознать речь или ввести текст вручную.')}
-el('library').onchange=e=>openSample(e.target.value);
+async function upload(blob){status('Сохраняем аудио…');key=(await request('/api/samples',{method:'POST',body:blob})).id;await refresh();location.hash='clip/'+key;status('Запись готова. Можно распознать речь или ввести текст вручную.')}
+
 el('file').onchange=e=>task(async()=>{const f=e.target.files[0];e.target.value='';if(f)await upload(f)});
 el('record').onclick=async()=>{if(rec?.state==='recording'){rec.stop();return}let stream;freeze(true);try{stream=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(stream);const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());el('record').textContent='Записать с микрофона';freeze(false);task(()=>upload(new Blob(chunks,{type:rec.mimeType})))};rec.start();timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},119000);el('record').disabled=false;el('record').textContent='Остановить запись';status('Идёт запись с микрофона…')}catch(e){stream?.getTracks().forEach(t=>t.stop());freeze(false);status('Микрофон недоступен. Проверьте разрешение или загрузите файл.')}};
 el('recognize').onclick=()=>task(async()=>{status('Распознаём речь. Первый запуск загружает модель…');const r=await request('/api/samples/'+key+'/recognize',{method:'POST'});el('prediction').textContent='Ответ модели: '+r.text;if(!el('text').value)el('text').value=r.text;await refresh();status('Проверьте текст перед сохранением.')});
-el('save').onclick=()=>task(async()=>{await request('/api/samples/'+key+'/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:el('text').value})});await refresh();status('Аудио и подтверждённый текст добавлены в обучающий набор.')});refresh().catch(e=>status(e.message));
-</script></html>
+el('save').onclick=()=>task(async()=>{await request('/api/samples/'+key+'/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:el('text').value})});await refresh();status('Аудио и подтверждённый текст добавлены в обучающий набор.')});refresh().then(route).catch(e=>status(e.message));
+</script></body></html>
