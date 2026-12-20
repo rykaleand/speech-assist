@@ -1,0 +1,25 @@
+﻿id,audio,text,split,verified,start_s,end_s
+call-001-01,clips/call-001-01.wav,"Да, привет",train,family_transcript,0.00,1.21
+call-001-02,clips/call-001-02.wav,Что?,train,family_transcript,4.06,4.58
+call-001-03,clips/call-001-03.wav,Нормально,train,family_transcript,6.17,7.17
+call-001-04,clips/call-001-04.wav,Расскажу?,train,family_transcript,11.48,12.31
+call-001-05,clips/call-001-05.wav,Ну как ты там?,train,family_transcript,13.92,15.20
+call-001-06,clips/call-001-06.wav,"Чего, ты ушла в институт, да?",train,family_transcript,17.34,19.64
+call-001-07,clips/call-001-07.wav,"Ты в институте, Саш?",train,family_transcript,22.03,23.54
+call-001-08,clips/call-001-08.wav,Ааа.. ты дома работаешь. Ну как ты там?,train,family_transcript,29.42,34.31
+call-001-09,clips/call-001-09.wav,А нормально. Ты работаешь?,train,family_transcript,38.13,39.13
+call-001-10,clips/call-001-10.wav,"Ты чего ушла в институт, да?",train,family_transcript,46.62,48.56
+call-001-11,clips/call-001-11.wav,"Аааа. Ннеееет, А чего тогда? Ну как ты там? Новый год ждете?",train,family_transcript,51.18,61.92
+call-001-12,clips/call-001-12.wav,Аа уже ждете?,train,family_transcript,64.07,65.70
+call-001-13,clips/call-001-13.wav,Ну чего на новый год ждете? Какие подарки?,train,family_transcript,70.69,76.53
+call-001-14,clips/call-001-14.wav,"Ну.. А, Сашунь, я хочу какой-нибудь лего Винни-пух. Саш?",train,family_transcript,86.31,92.57
+call-001-15,clips/call-001-15.wav,"Саш, мне вчера Тимур сказал, что завтра будет там работать Камил. Камил, наш.",train,family_transcript,99.33,112.40
+call-001-16,clips/call-001-16.wav,"Ну, Камил, Камил. Ааа дед Саша не отвечает?",train,family_transcript,114.02,122.36
+call-001-17,clips/call-001-17.wav,А чего это?,train,family_transcript,125.21,126.39
+call-001-18,clips/call-001-18.wav,Ну да.. может устал и понятно. Они в Сестрорецк уехали,train,family_transcript,130.00,138.33
+call-001-19,clips/call-001-19.wav,"Он вчера устал. А что он хотел? Спросить, что там вчера. А, Сашунь, ты знаешь, что вчера дед Саша помог.",train,family_transcript,140.63,161.36
+call-001-20,clips/call-001-20.wav,Ну другу помог вчера.,test,family_transcript,162.80,168.23
+call-001-21,clips/call-001-21.wav,"Ну да, дед Саша. Вчера с машиной помог.",test,family_transcript,170.46,176.00
+call-001-22,clips/call-001-22.wav,"Саш, как тебе машина у деда? Он менял машину",test,family_transcript,177.92,181.58
+call-001-23,clips/call-001-23.wav,"Ну ауди как у Андрея, я не знаю.",test,family_transcript,188.58,192.41
+call-001-24,clips/call-001-24.wav,"Ты знаешь, что дед Саша дома.",test,family_transcript,198.04,200.20
