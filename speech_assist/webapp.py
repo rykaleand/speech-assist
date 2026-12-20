@@ -31,6 +31,30 @@ with db() as conn:
     conn.execute("CREATE TABLE IF NOT EXISTS samples(id TEXT PRIMARY KEY, prediction TEXT, transcript TEXT)")
 
 
+with db() as conn:
+    conn.execute("""CREATE TABLE IF NOT EXISTS pronunciation_hints (
+        sample_id TEXT NOT NULL, word TEXT NOT NULL, heard TEXT NOT NULL,
+        PRIMARY KEY (sample_id, word)
+    )""")
+
+
+class PronunciationHint(BaseModel):
+    word: str = Field(min_length=1, max_length=150)
+    heard: str = Field(min_length=1, max_length=250)
+
+
+@app.post("/api/samples/{key}/hints")
+def save_hint(key: str, hint: PronunciationHint):
+    sample(key)
+    word, heard = hint.word.strip().lower(), hint.heard.strip()
+    if not word or not heard:
+        raise HTTPException(422, "Заполните слово и его звучание")
+    with db() as conn:
+        conn.execute("""INSERT INTO pronunciation_hints VALUES (?, ?, ?)
+            ON CONFLICT(sample_id, word) DO UPDATE SET heard=excluded.heard""", (key, word, heard))
+    return {"word": word, "heard": heard}
+
+
 @app.middleware("http")
 async def local_origin(request: Request, call_next):
     from fastapi.responses import JSONResponse
@@ -89,7 +113,10 @@ def sample(key):
 @app.get("/api/samples")
 def library():
     with db() as conn:
-        return [dict(row) for row in conn.execute("SELECT * FROM samples ORDER BY rowid DESC")]
+        records = {row["id"]: dict(row, hints=[]) for row in conn.execute("SELECT * FROM samples ORDER BY rowid DESC")}
+        for hint in conn.execute("SELECT * FROM pronunciation_hints ORDER BY word"):
+            records[hint["sample_id"]]["hints"].append({"word": hint["word"], "heard": hint["heard"]})
+        return list(records.values())
 
 
 @app.get("/api/samples/{key}/audio")
