@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Стенд распознавания речи</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#18362e;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:980px;margin:4vh auto;padding:24px}h1{font-size:clamp(28px,5vw,46px);line-height:1.1}section{background:white;border:1px solid #cad6cf;border-radius:12px;padding:20px;margin:16px 0}label{display:inline-grid;gap:4px;margin:0 12px 8px 0}select{font:inherit;padding:8px}audio{display:block;width:100%;margin-top:12px}article{padding:10px 0;border-top:1px solid #ddd}p{margin:5px 0}small{color:#466358}
+</style><main><h1>Стенд распознавания речи</h1>
+<section><label>Выборка<select id="group"><option value="call">Отложенные реплики звонка</option><option value="prior">Отдельные голосовые</option></select></label><label>Запись<select id="clip"></select></label><audio controls id="player"></audio></section>
+<section><h2>Проверенный текст</h2><p id="reference"></p></section><section><h2>Ответы моделей</h2><div id="answers"></div></section><section><h2>Результат по выборке</h2><small>WER показывает число словесных правок на 100 слов эталона. Меньше лучше.</small><div id="summary"></div></section></main>
+<script src="data.js"></script><script>
+const el=id=>document.getElementById(id);
+function line(parent,title,value){const a=document.createElement('article'),b=document.createElement('strong'),p=document.createElement('p');b.textContent=title;p.textContent=value;a.append(b,p);parent.append(a)}
+function show(){const r=records.find(x=>x.id===el('clip').value);el('player').src='../../'+r.audio;el('reference').textContent=r.reference;el('answers').replaceChildren();for(const [name,[text,errors]] of Object.entries(r.models))line(el('answers'),name+' · правок: '+errors,text||'(пустой ответ)')}
+function selectGroup(){const rows=records.filter(x=>x.group===el('group').value);el('clip').replaceChildren(...rows.map(r=>new Option(r.id,r.id)));el('summary').replaceChildren();for(const name of Object.keys(rows[0].models)){const errors=rows.reduce((s,r)=>s+r.models[name][1],0),words=rows.reduce((s,r)=>s+r.words,0);line(el('summary'),name,errors+' правок на '+words+' слов · WER '+(100*errors/words).toLocaleString('ru',{maximumFractionDigits:1})+'%')}show()}
+el('group').onchange=selectGroup;el('clip').onchange=show;selectGroup();
+</script></html>

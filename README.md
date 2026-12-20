@@ -103,3 +103,7 @@ python -m unittest discover -s tests -v
 - [Cloud.ru](https://aitunnel.ru/models/whisper-large-v3)
 - [Qwen](https://aitunnel.ru/docs/speech-to-text)
 - [Yandex](https://aistudio.yandex.ru/ru/docs/speechkit/stt/api/request-api)
+
+## Локальный тестовый стенд
+
+Откройте [страницу стенда](docs/bench/index.html) из локальной копии репозитория в браузере. Выберите набор и запись, прослушайте исходное аудио и сравните сохранённые ответы четырёх версий Qwen. Данные и аудио загружаются с диска.
